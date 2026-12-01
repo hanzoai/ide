@@ -684,7 +684,7 @@ export function build(container: HTMLElement, opts: { detached?: boolean } = {})
   sendBtn.addEventListener('click', () => void doSend())
   S.sendBtn = sendBtn
 
-  optionsRight.append(modeDropdown.button, surfaceBtn, resumeBtn, stopBtn, sendBtn)
+  optionsRight.append(surfaceBtn, resumeBtn, stopBtn, sendBtn)
   optionsRow.append(optionsLeft, optionsRight)
 
   const composer = document.createElement('div')
