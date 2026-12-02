@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-zap-status"
+description = "Enables the zap_status command without any pre-configured scope."
+commands.allow = ["zap_status"]
+
+[[permission]]
+identifier = "deny-zap-status"
+description = "Denies the zap_status command without any pre-configured scope."
+commands.deny = ["zap_status"]

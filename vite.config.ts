@@ -15,6 +15,12 @@ export default defineConfig({
   build: {
     target: 'esnext',
     rollupOptions: {
+      external: [
+        'viem',
+        'sats-connect',
+        '@tonconnect/sdk',
+        '@codingame/monaco-vscode-view-title-bar-service-override/vscode/vs/workbench/browser/parts/titlebar/titlebarPart',
+      ],
       // Two HTML entries: index.html boots the full workbench, chat.html
       // is the detached-chat window's slim entry that mounts only the
       // chat panel (no Monaco, no workbench).

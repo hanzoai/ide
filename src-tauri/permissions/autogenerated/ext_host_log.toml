@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ext-host-log"
+description = "Enables the ext_host_log command without any pre-configured scope."
+commands.allow = ["ext_host_log"]
+
+[[permission]]
+identifier = "deny-ext-host-log"
+description = "Denies the ext_host_log command without any pre-configured scope."
+commands.deny = ["ext_host_log"]

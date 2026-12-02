@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-mcp-disconnect"
+description = "Enables the engine_mcp_disconnect command without any pre-configured scope."
+commands.allow = ["engine_mcp_disconnect"]
+
+[[permission]]
+identifier = "deny-engine-mcp-disconnect"
+description = "Denies the engine_mcp_disconnect command without any pre-configured scope."
+commands.deny = ["engine_mcp_disconnect"]

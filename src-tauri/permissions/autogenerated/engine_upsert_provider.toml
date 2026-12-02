@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-upsert-provider"
+description = "Enables the engine_upsert_provider command without any pre-configured scope."
+commands.allow = ["engine_upsert_provider"]
+
+[[permission]]
+identifier = "deny-engine-upsert-provider"
+description = "Denies the engine_upsert_provider command without any pre-configured scope."
+commands.deny = ["engine_upsert_provider"]

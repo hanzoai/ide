@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-memory-update"
+description = "Enables the engine_memory_update command without any pre-configured scope."
+commands.allow = ["engine_memory_update"]
+
+[[permission]]
+identifier = "deny-engine-memory-update"
+description = "Denies the engine_memory_update command without any pre-configured scope."
+commands.deny = ["engine_memory_update"]

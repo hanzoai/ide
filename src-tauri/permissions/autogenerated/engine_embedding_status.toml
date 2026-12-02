@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-embedding-status"
+description = "Enables the engine_embedding_status command without any pre-configured scope."
+commands.allow = ["engine_embedding_status"]
+
+[[permission]]
+identifier = "deny-engine-embedding-status"
+description = "Denies the engine_embedding_status command without any pre-configured scope."
+commands.deny = ["engine_embedding_status"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-chat-inject"
+description = "Enables the engine_chat_inject command without any pre-configured scope."
+commands.allow = ["engine_chat_inject"]
+
+[[permission]]
+identifier = "deny-engine-chat-inject"
+description = "Denies the engine_chat_inject command without any pre-configured scope."
+commands.deny = ["engine_chat_inject"]

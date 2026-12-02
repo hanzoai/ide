@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ide-stat"
+description = "Enables the ide_stat command without any pre-configured scope."
+commands.allow = ["ide_stat"]
+
+[[permission]]
+identifier = "deny-ide-stat"
+description = "Denies the ide_stat command without any pre-configured scope."
+commands.deny = ["ide_stat"]

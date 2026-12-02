@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-zap-call"
+description = "Enables the zap_call command without any pre-configured scope."
+commands.allow = ["zap_call"]
+
+[[permission]]
+identifier = "deny-zap-call"
+description = "Denies the zap_call command without any pre-configured scope."
+commands.deny = ["zap_call"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-mcp-remove-server"
+description = "Enables the engine_mcp_remove_server command without any pre-configured scope."
+commands.allow = ["engine_mcp_remove_server"]
+
+[[permission]]
+identifier = "deny-engine-mcp-remove-server"
+description = "Denies the engine_mcp_remove_server command without any pre-configured scope."
+commands.deny = ["engine_mcp_remove_server"]

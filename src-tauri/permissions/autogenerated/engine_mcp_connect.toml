@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-mcp-connect"
+description = "Enables the engine_mcp_connect command without any pre-configured scope."
+commands.allow = ["engine_mcp_connect"]
+
+[[permission]]
+identifier = "deny-engine-mcp-connect"
+description = "Denies the engine_mcp_connect command without any pre-configured scope."
+commands.deny = ["engine_mcp_connect"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ext-extract-vsix"
+description = "Enables the ext_extract_vsix command without any pre-configured scope."
+commands.allow = ["ext_extract_vsix"]
+
+[[permission]]
+identifier = "deny-ext-extract-vsix"
+description = "Denies the ext_extract_vsix command without any pre-configured scope."
+commands.deny = ["ext_extract_vsix"]

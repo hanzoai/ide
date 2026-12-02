@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ide-write-file-bytes"
+description = "Enables the ide_write_file_bytes command without any pre-configured scope."
+commands.allow = ["ide_write_file_bytes"]
+
+[[permission]]
+identifier = "deny-ide-write-file-bytes"
+description = "Denies the ide_write_file_bytes command without any pre-configured scope."
+commands.deny = ["ide_write_file_bytes"]

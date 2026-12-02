@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-get-memory-config"
+description = "Enables the engine_get_memory_config command without any pre-configured scope."
+commands.allow = ["engine_get_memory_config"]
+
+[[permission]]
+identifier = "deny-engine-get-memory-config"
+description = "Denies the engine_get_memory_config command without any pre-configured scope."
+commands.deny = ["engine_get_memory_config"]

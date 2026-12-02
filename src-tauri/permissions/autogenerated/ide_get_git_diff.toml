@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ide-get-git-diff"
+description = "Enables the ide_get_git_diff command without any pre-configured scope."
+commands.allow = ["ide_get_git_diff"]
+
+[[permission]]
+identifier = "deny-ide-get-git-diff"
+description = "Denies the ide_get_git_diff command without any pre-configured scope."
+commands.deny = ["ide_get_git_diff"]

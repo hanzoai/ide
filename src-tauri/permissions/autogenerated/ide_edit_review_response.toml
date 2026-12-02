@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ide-edit-review-response"
+description = "Enables the ide_edit_review_response command without any pre-configured scope."
+commands.allow = ["ide_edit_review_response"]
+
+[[permission]]
+identifier = "deny-ide-edit-review-response"
+description = "Denies the ide_edit_review_response command without any pre-configured scope."
+commands.deny = ["ide_edit_review_response"]

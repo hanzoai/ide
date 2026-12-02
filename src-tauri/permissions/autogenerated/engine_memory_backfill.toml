@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-memory-backfill"
+description = "Enables the engine_memory_backfill command without any pre-configured scope."
+commands.allow = ["engine_memory_backfill"]
+
+[[permission]]
+identifier = "deny-engine-memory-backfill"
+description = "Denies the engine_memory_backfill command without any pre-configured scope."
+commands.deny = ["engine_memory_backfill"]

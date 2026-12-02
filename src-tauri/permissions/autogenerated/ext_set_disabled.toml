@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ext-set-disabled"
+description = "Enables the ext_set_disabled command without any pre-configured scope."
+commands.allow = ["ext_set_disabled"]
+
+[[permission]]
+identifier = "deny-ext-set-disabled"
+description = "Denies the ext_set_disabled command without any pre-configured scope."
+commands.deny = ["ext_set_disabled"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-mcp-list-servers"
+description = "Enables the engine_mcp_list_servers command without any pre-configured scope."
+commands.allow = ["engine_mcp_list_servers"]
+
+[[permission]]
+identifier = "deny-engine-mcp-list-servers"
+description = "Denies the engine_mcp_list_servers command without any pre-configured scope."
+commands.deny = ["engine_mcp_list_servers"]

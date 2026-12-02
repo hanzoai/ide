@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-agent-reset"
+description = "Enables the engine_agent_reset command without any pre-configured scope."
+commands.allow = ["engine_agent_reset"]
+
+[[permission]]
+identifier = "deny-engine-agent-reset"
+description = "Denies the engine_agent_reset command without any pre-configured scope."
+commands.deny = ["engine_agent_reset"]

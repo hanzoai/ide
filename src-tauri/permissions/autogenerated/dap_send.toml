@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dap-send"
+description = "Enables the dap_send command without any pre-configured scope."
+commands.allow = ["dap_send"]
+
+[[permission]]
+identifier = "deny-dap-send"
+description = "Denies the dap_send command without any pre-configured scope."
+commands.deny = ["dap_send"]

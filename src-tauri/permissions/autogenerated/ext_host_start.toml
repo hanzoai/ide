@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ext-host-start"
+description = "Enables the ext_host_start command without any pre-configured scope."
+commands.allow = ["ext_host_start"]
+
+[[permission]]
+identifier = "deny-ext-host-start"
+description = "Denies the ext_host_start command without any pre-configured scope."
+commands.deny = ["ext_host_start"]

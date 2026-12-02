@@ -7,7 +7,7 @@ description = "Hanzo Execution Engine — sandboxed JS runtime for agent code ex
 
 [dependencies]
 # JS sandbox (dynamic agent code)
-rquickjs = { version = "0.8", features = ["bindgen", "parallel"] }
+rquickjs = { version = "0.8", features = ["parallel"] }
 
 serde.workspace = true
 serde_json.workspace = true

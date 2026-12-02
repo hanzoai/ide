@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-sessions-list"
+description = "Enables the engine_sessions_list command without any pre-configured scope."
+commands.allow = ["engine_sessions_list"]
+
+[[permission]]
+identifier = "deny-engine-sessions-list"
+description = "Denies the engine_sessions_list command without any pre-configured scope."
+commands.deny = ["engine_sessions_list"]

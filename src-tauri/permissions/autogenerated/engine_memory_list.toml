@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-memory-list"
+description = "Enables the engine_memory_list command without any pre-configured scope."
+commands.allow = ["engine_memory_list"]
+
+[[permission]]
+identifier = "deny-engine-memory-list"
+description = "Denies the engine_memory_list command without any pre-configured scope."
+commands.deny = ["engine_memory_list"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-mcp-execute-tool"
+description = "Enables the engine_mcp_execute_tool command without any pre-configured scope."
+commands.allow = ["engine_mcp_execute_tool"]
+
+[[permission]]
+identifier = "deny-engine-mcp-execute-tool"
+description = "Denies the engine_mcp_execute_tool command without any pre-configured scope."
+commands.deny = ["engine_mcp_execute_tool"]

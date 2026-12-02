@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-mcp-refresh-tools"
+description = "Enables the engine_mcp_refresh_tools command without any pre-configured scope."
+commands.allow = ["engine_mcp_refresh_tools"]
+
+[[permission]]
+identifier = "deny-engine-mcp-refresh-tools"
+description = "Denies the engine_mcp_refresh_tools command without any pre-configured scope."
+commands.deny = ["engine_mcp_refresh_tools"]

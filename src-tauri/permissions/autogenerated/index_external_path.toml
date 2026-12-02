@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-index-external-path"
+description = "Enables the index_external_path command without any pre-configured scope."
+commands.allow = ["index_external_path"]
+
+[[permission]]
+identifier = "deny-index-external-path"
+description = "Denies the index_external_path command without any pre-configured scope."
+commands.deny = ["index_external_path"]

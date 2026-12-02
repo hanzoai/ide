@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-close-chat-window"
+description = "Enables the close_chat_window command without any pre-configured scope."
+commands.allow = ["close_chat_window"]
+
+[[permission]]
+identifier = "deny-close-chat-window"
+description = "Denies the close_chat_window command without any pre-configured scope."
+commands.deny = ["close_chat_window"]
