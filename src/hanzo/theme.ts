@@ -256,8 +256,8 @@ export function isAllowedModelId(modelId: string): boolean {
 }
 
 export const HANZO_IAM_DEFAULTS = {
-  issuer: 'https://hanzo.id',
-  domainLabel: 'hanzo.id',
+  issuer: 'https://hanzo.ai',
+  domainLabel: 'hanzo.ai',
   clientId: 'hanzo-ide',
   orgHeader: 'X-Org-Id',
   orgStorageKey: 'hanzo.console.org',
