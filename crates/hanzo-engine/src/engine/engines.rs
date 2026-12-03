@@ -15,7 +15,7 @@ const PROBE_TIMEOUT: Duration = Duration::from_millis(700);
 /// The engines worth looking for, in the order they are preferred.
 const KNOWN: &[(&str, &str)] = &[
     // Hanzo's own engine first — if it is up, it is what the user meant.
-    ("hanzo-engine", "http://127.0.0.1:36900/v1"),
+    ("hanzo-engine", "http://127.0.0.1:3690/v1/engine"),
     ("ollama", "http://127.0.0.1:11434/v1"),
     ("lmstudio", "http://127.0.0.1:1234/v1"),
 ];
@@ -119,8 +119,12 @@ mod tests {
         // One provider kind covers all of them only if every base URL is the
         // OpenAI-compatible root.
         for (id, url) in KNOWN {
-            assert!(url.ends_with("/v1"), "{id} base url should end in /v1: {url}");
+            assert!(
+                url.ends_with("/v1") || url.ends_with("/v1/engine"),
+                "{id} base url should end in /v1 or /v1/engine: {url}"
+            );
         }
+        assert_eq!(KNOWN[0], ("hanzo-engine", "http://127.0.0.1:3690/v1/engine"));
     }
 
     #[test]

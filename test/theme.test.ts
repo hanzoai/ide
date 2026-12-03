@@ -268,7 +268,8 @@ test('Zed-speed quick-file URL parsing, scratch pill formatting & W3C Linux corn
 })
 
 test('IAM config, Sign-In SVG, and Get Hanzo on your phone match Hanzo Dev & Desktop', () => {
-  assert.equal(HANZO_IAM_DEFAULTS.issuer, 'https://hanzo.id')
+  assert.equal(HANZO_IAM_DEFAULTS.issuer, 'https://hanzo.ai')
+  assert.equal(HANZO_IAM_DEFAULTS.domainLabel, 'hanzo.ai')
   assert.equal(HANZO_IAM_DEFAULTS.clientId, 'hanzo-ide')
   assert.equal(HANZO_IAM_DEFAULTS.orgHeader, 'X-Org-Id')
 
