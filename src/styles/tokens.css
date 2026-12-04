@@ -29,15 +29,15 @@
   --zen-accent-ink: #111111;
   --zen-pill-bg: #242424;
 
-  /* Unified Hanzo Aliases */
-  --hanzo-floor: var(--zen-chrome);
-  --hanzo-rail: var(--zen-panel);
-  --hanzo-sidebar: var(--zen-panel);
-  --hanzo-bg: var(--zen-canvas);
-  --hanzo-bg-elevated: var(--zen-surface);
-  --hanzo-surface: var(--zen-panel);
-  --hanzo-surface-raised: var(--zen-surface);
-  --hanzo-surface-card: var(--zen-surface);
+  /* Unified Hanzo Aliases (aligned with Hanzo App, Bot & Team obsidian shell) */
+  --hanzo-floor: #0e0e0e;
+  --hanzo-rail: #0e0e0e;
+  --hanzo-sidebar: #121212;
+  --hanzo-bg: #121212;
+  --hanzo-bg-elevated: #141416;
+  --hanzo-surface: #121212;
+  --hanzo-surface-raised: #161618;
+  --hanzo-surface-card: #141416;
   --hanzo-surface-hover: var(--zen-hover);
   --hanzo-surface-active: #1c1c1c;
 
