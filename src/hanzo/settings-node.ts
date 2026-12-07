@@ -11,6 +11,20 @@
 import { invoke } from '@tauri-apps/api/core'
 import { emit, tauri } from './tauri.ts'
 import { S } from './chat/state.ts'
+import {
+  CANONICAL_NODE_RUNTIMES,
+  cancelNodePull,
+  fetchNodeModels,
+  fetchNodePulls,
+  fetchNodeRuntimes,
+  fetchNodeStatus,
+  formatBytes,
+  getHanzodUrl,
+  loadNodeModel,
+  startNodePull,
+  unloadNodeModel,
+  type NodeModel,
+} from './local-node.ts'
 
 interface LocalEndpointSpec {
   id: string
@@ -157,15 +171,208 @@ function parseHexInt(hex: unknown): string {
 }
 
 export async function renderLocalNodeSection(body: HTMLElement): Promise<void> {
+  const hanzodUrl = getHanzodUrl()
+
   const intro = document.createElement('div')
   intro.className = 'hz-settings-desc'
   intro.textContent =
-    'Run 100% private local AI inference via hanzo-engine, hanzo-router, hanzod, or Ollama — zero cloud key required.'
+    `Shared OS-wide hanzod node (${hanzodUrl}) — unified model discovery, concurrent pulls, and multi-runtime federation across Web, Desktop, Dev, Bot, Team, and IDE.`
   body.appendChild(intro)
+
+  // Shared hanzod node panel (runtimes + quick pull + download queue + discovered models)
+  const nodeCard = document.createElement('div')
+  nodeCard.className = 'hz-settings-card'
+  body.appendChild(nodeCard)
 
   const listCard = document.createElement('div')
   listCard.className = 'hz-settings-card'
   body.appendChild(listCard)
+
+  const activateHanzodModel = async (model: NodeModel, btn: HTMLButtonElement) => {
+    if (!tauri()) return
+    btn.textContent = 'Activating…'
+    try {
+      await invoke('engine_upsert_provider', {
+        provider: {
+          id: 'hanzod-local',
+          name: 'Hanzo Node (hanzod)',
+          kind: 'openai',
+          api_key: '',
+          base_url: `${hanzodUrl}/v1`,
+          default_model: model.id,
+          enabled_models: [model.id],
+        },
+      })
+      const cfg = await invoke<any>('engine_get_config')
+      await invoke('engine_set_config', {
+        config: { ...cfg, default_provider: 'hanzod-local', default_model: model.id },
+      })
+      S.selectedModel = model.id
+      S.needsProviderSetup = false
+      await emit('provider-updated').catch(() => {})
+      btn.textContent = 'In IDE Chat ✓'
+    } catch (e) {
+      btn.textContent = 'Failed'
+      console.warn('[hanzo-local-ai] activation error:', e)
+    }
+  }
+
+  const renderSharedNode = async () => {
+    nodeCard.innerHTML = ''
+    const [status, rtRes, mdRes, plRes] = await Promise.all([
+      fetchNodeStatus({ baseUrl: hanzodUrl }),
+      fetchNodeRuntimes({ baseUrl: hanzodUrl }),
+      fetchNodeModels({ baseUrl: hanzodUrl }),
+      fetchNodePulls({ baseUrl: hanzodUrl }),
+    ])
+
+    // Header row
+    const headRow = document.createElement('div')
+    headRow.className = 'hz-settings-row'
+    const headMeta = document.createElement('div')
+    headMeta.className = 'hz-settings-meta'
+    const headTitle = document.createElement('div')
+    headTitle.style.cssText = 'display:flex;align-items:center;gap:8px'
+    const dot = document.createElement('span')
+    dot.style.cssText = `width:8px;height:8px;border-radius:50%;background:${status.online ? '#fafafa' : '#52525b'};flex-shrink:0`
+    const titleSpan = document.createElement('span')
+    titleSpan.className = 'hz-settings-title'
+    titleSpan.textContent = 'Hanzo Node (hanzod)'
+    const badge = document.createElement('span')
+    badge.style.cssText = 'font-size:10.5px;color:#a1a1aa'
+    badge.textContent = status.online
+      ? `${status.status === 'running' ? 'Running' : 'Idle'}${status.active_model ? ` · ${status.active_model}` : ''}`
+      : 'Offline'
+    headTitle.append(dot, titleSpan, badge)
+    const headDesc = document.createElement('div')
+    headDesc.className = 'hz-settings-desc'
+    headDesc.textContent = `${hanzodUrl} · ${mdRes.models.length} discovered models`
+    headMeta.append(headTitle, headDesc)
+    headRow.append(headMeta)
+    nodeCard.appendChild(headRow)
+
+    // Runtimes chips
+    const rtWrap = document.createElement('div')
+    rtWrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;border-top:1px solid rgba(255,255,255,0.06)'
+    const rtMap = new Map((rtRes.runtimes.length ? rtRes.runtimes : status.runtimes).map((r) => [r.id.toLowerCase(), r]))
+    for (const canon of CANONICAL_NODE_RUNTIMES) {
+      const live = rtMap.get(canon.id)
+      const running = Boolean(live?.running)
+      const chip = document.createElement('span')
+      chip.style.cssText = `font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid ${running ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.08)'};color:${running ? '#fafafa' : '#71717a'}`
+      chip.textContent = `${canon.label} ${canon.ports}${running && live?.models_count ? ` · ${live.models_count}` : ''}`
+      rtWrap.appendChild(chip)
+    }
+    nodeCard.appendChild(rtWrap)
+
+    // Quick Pull bar (owner/repo)
+    const pullRow = document.createElement('div')
+    pullRow.style.cssText = 'display:flex;gap:8px;padding:10px 14px;border-top:1px solid rgba(255,255,255,0.06)'
+    const pullInput = document.createElement('input')
+    pullInput.type = 'text'
+    pullInput.placeholder = 'Pull owner/repo via hanzod (shared by all Hanzo apps)'
+    pullInput.style.cssText =
+      'flex:1;background:#0d0d10;border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:6px 10px;color:#fafafa;font-size:12px'
+    const pullBtn = document.createElement('button')
+    pullBtn.type = 'button'
+    pullBtn.className = 'hz-settings-btn hz-settings-btn--primary'
+    pullBtn.textContent = 'Pull'
+    const pullMsg = document.createElement('div')
+    pullMsg.className = 'hz-settings-desc'
+    pullMsg.style.cssText = 'padding:0 14px 8px;display:none'
+
+    pullBtn.addEventListener('click', async () => {
+      const repo = pullInput.value.trim()
+      if (!repo) return
+      pullBtn.disabled = true
+      pullBtn.textContent = 'Pulling…'
+      const res = await startNodePull(repo, undefined, { baseUrl: hanzodUrl })
+      pullBtn.disabled = false
+      pullBtn.textContent = 'Pull'
+      pullMsg.style.display = 'block'
+      if (res.ok) {
+        pullInput.value = ''
+        pullMsg.textContent = `Queued ${repo} on shared hanzod node.`
+        void renderSharedNode()
+      } else {
+        pullMsg.textContent = res.error || `Failed to pull ${repo}`
+      }
+    })
+    pullRow.append(pullInput, pullBtn)
+    nodeCard.append(pullRow, pullMsg)
+
+    // Live concurrent downloads
+    const allPulls = [...status.active_pulls, ...plRes.pulls].filter(
+      (p, idx, arr) => arr.findIndex((x) => x.repo === p.repo) === idx,
+    )
+    for (const pull of allPulls) {
+      const pRow = document.createElement('div')
+      pRow.className = 'hz-settings-row'
+      const pMeta = document.createElement('div')
+      pMeta.className = 'hz-settings-meta'
+      const pTitle = document.createElement('div')
+      pTitle.className = 'hz-settings-title'
+      pTitle.textContent = pull.repo
+      const pDesc = document.createElement('div')
+      pDesc.className = 'hz-settings-desc'
+      pDesc.textContent =
+        pull.total > 0
+          ? `${formatBytes(pull.done)} / ${formatBytes(pull.total)}${pull.percent !== null ? ` (${pull.percent}%)` : ''}`
+          : pull.state
+      pMeta.append(pTitle, pDesc)
+      const cancelBtn = document.createElement('button')
+      cancelBtn.type = 'button'
+      cancelBtn.className = 'hz-settings-btn'
+      cancelBtn.textContent = 'Cancel'
+      cancelBtn.addEventListener('click', async () => {
+        await cancelNodePull(pull.repo, { baseUrl: hanzodUrl })
+        void renderSharedNode()
+      })
+      pRow.append(pMeta, cancelBtn)
+      nodeCard.appendChild(pRow)
+    }
+
+    // Discovered models across all stores
+    for (const model of mdRes.models.slice(0, 12)) {
+      const mRow = document.createElement('div')
+      mRow.className = 'hz-settings-row'
+      const mMeta = document.createElement('div')
+      mMeta.className = 'hz-settings-meta'
+      const mTitle = document.createElement('div')
+      mTitle.className = 'hz-settings-title'
+      mTitle.textContent = `${model.id}${model.loaded ? ' · Loaded' : ''}`
+      const mDesc = document.createElement('div')
+      mDesc.className = 'hz-settings-desc'
+      mDesc.textContent = [model.store, model.format.toUpperCase(), model.quantization, model.size_bytes ? formatBytes(model.size_bytes) : null, model.runtime]
+        .filter(Boolean)
+        .join(' · ')
+      mMeta.append(mTitle, mDesc)
+
+      const actions = document.createElement('div')
+      actions.style.cssText = 'display:flex;gap:6px;flex-shrink:0'
+      const loadBtn = document.createElement('button')
+      loadBtn.type = 'button'
+      loadBtn.className = 'hz-settings-btn'
+      loadBtn.textContent = model.loaded ? 'Unload' : 'Load'
+      loadBtn.addEventListener('click', async () => {
+        loadBtn.disabled = true
+        loadBtn.textContent = model.loaded ? 'Unloading…' : 'Loading…'
+        if (model.loaded) await unloadNodeModel(model.id, { baseUrl: hanzodUrl })
+        else await loadNodeModel(model.id, { baseUrl: hanzodUrl, runtime: model.runtime })
+        void renderSharedNode()
+      })
+
+      const useBtn = document.createElement('button')
+      useBtn.type = 'button'
+      useBtn.className = 'hz-settings-btn hz-settings-btn--primary'
+      useBtn.textContent = 'Use in IDE Chat'
+      useBtn.addEventListener('click', () => void activateHanzodModel(model, useBtn))
+
+      actions.append(loadBtn, useBtn)
+      mRow.append(mMeta, actions)
+      nodeCard.appendChild(mRow)
+    }
+  }
 
   const renderEndpoints = async () => {
     listCard.innerHTML = ''
@@ -245,11 +452,14 @@ export async function renderLocalNodeSection(body: HTMLElement): Promise<void> {
   rescanBtn.type = 'button'
   rescanBtn.className = 'hz-settings-btn'
   rescanBtn.style.alignSelf = 'flex-start'
-  rescanBtn.textContent = 'Rescan Local Ports'
-  rescanBtn.addEventListener('click', () => void renderEndpoints())
+  rescanBtn.textContent = 'Rescan Local Node & Ports'
+  rescanBtn.addEventListener('click', () => {
+    void renderSharedNode()
+    void renderEndpoints()
+  })
   body.appendChild(rescanBtn)
 
-  await renderEndpoints()
+  await Promise.all([renderSharedNode(), renderEndpoints()])
 }
 
 export async function renderBlockchainConsoleSection(body: HTMLElement): Promise<void> {

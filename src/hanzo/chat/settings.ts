@@ -35,19 +35,19 @@ interface ProbeCandidate {
 
 const LOCAL_PROBES: readonly ProbeCandidate[] = [
   {
+    id: 'hanzod-local',
+    name: 'Hanzo Node (hanzod)',
+    kind: 'openai',
+    baseUrl: 'http://127.0.0.1:3690/v1',
+    probeUrl: 'http://127.0.0.1:3690/v1/engine/models',
+    fallbackModel: HANZO_DEFAULT_MODEL,
+  },
+  {
     id: 'hanzo-router-local',
     name: 'Hanzo Router (Local)',
     kind: 'openai',
     baseUrl: 'http://127.0.0.1:1235/v1',
     probeUrl: 'http://127.0.0.1:1235/v1/models',
-    fallbackModel: HANZO_DEFAULT_MODEL,
-  },
-  {
-    id: 'hanzod-local',
-    name: 'Hanzo Node (hanzod)',
-    kind: 'openai',
-    baseUrl: 'http://127.0.0.1:3690/v1',
-    probeUrl: 'http://127.0.0.1:3690/v1/models',
     fallbackModel: HANZO_DEFAULT_MODEL,
   },
   {
