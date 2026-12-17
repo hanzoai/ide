@@ -16,11 +16,8 @@ concurrency:
 
 jobs:
   site:
-    # One label, two planes. The runners carrying it are self-hosted on evo
-    # (x86_64) and spark (arm64), registered to GitHub; git.hanzo.ai reads
-    # .github/workflows too, so this one file is the whole definition and there
-    # is no second copy to drift. `uses:` is the short form for the same reason —
-    # a full https:// target is a Gitea extension github.com cannot resolve.
+    # The Hanzo runner fleet via git.hanzo.ai; this one file is the whole
+    # definition.
     runs-on: [linux-amd64]
     timeout-minutes: 30
     steps:
